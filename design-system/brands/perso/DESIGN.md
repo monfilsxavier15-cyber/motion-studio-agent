@@ -1,7 +1,7 @@
 ---
 version: alpha
-name: "Studio — design system provisoire"
-description: "Design system du studio (placeholder). Généré par scripts/build_tokens.py depuis design-system/tokens.json — ne pas éditer."
+name: "Perso — charte provisoire"
+description: "Design system du studio (placeholder). Généré par scripts/build_tokens.py depuis design-system/brands/<marque>/tokens.json — ne pas éditer."
 unit: the frame — 1920×1080 primary; 1080×1920, 1080×1080 and 1080×1350 documented
 
 colors:
@@ -36,10 +36,10 @@ components:
     background: "{colors.accent}"
     color: "{colors.accent-ink}"
 ---
-# Design: Studio — design system provisoire
+# Design: Perso — charte provisoire
 
 The locked system. Every Hallmark run reads this first and pages share it. Change it on purpose; the file is the rule.
-Ce fichier est **généré** : on modifie `design-system/tokens.json` et `design-system/BRAND.md`, puis `python3 scripts/build_tokens.py`.
+Charte : **perso**. Ce fichier est **généré** : on modifie `design-system/brands/perso/tokens.json` et `BRAND.md`, puis `python3 scripts/build_tokens.py`.
 
 ## System
 - Genre: atmospheric
@@ -85,7 +85,7 @@ Ce fichier est **généré** : on modifie `design-system/tokens.json` et `design
 - Texture: grain 0.04, vignette 0.25.
 
 ## Marque
-**Statut : provisoire.** Ce design system est un placeholder neutre. Tant que `tokens.json` → `meta.status` vaut `placeholder`, l'agent le signale et demande la vraie charte avant toute livraison client.
+**Statut : provisoire.** Charte des projets personnels. Ce design system est un placeholder neutre. Tant que `tokens.json` → `meta.status` vaut `placeholder`, l'agent le signale et demande la vraie charte avant toute livraison client.
 
 ### Positionnement
 - À remplir : qui parle, à qui, pour quoi faire (une phrase chacun).
@@ -103,4 +103,4 @@ Ce fichier est **généré** : on modifie `design-system/tokens.json` et `design
 - Chiffres, logos clients ou témoignages inventés.
 
 ## Exports
-`tokens.css` (web, HyperFrames), `theme.ts` (Remotion), `brand.json` (ffmpeg-skill `--brand`), `shorts-theme.json` (remotion-shorts-skill `theme`). Générés dans `design-system/build/`, copiés dans chaque projet par `scripts/new_project.py`.
+`tokens.css` (web, HyperFrames), `theme.ts` (Remotion), `brand.json` (ffmpeg-skill `--brand`), `shorts-theme.json` (remotion-shorts-skill `theme`). Générés dans `design-system/brands/perso/build/`, copiés dans chaque projet par `scripts/new_project.py`.

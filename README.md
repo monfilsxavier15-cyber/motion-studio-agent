@@ -31,9 +31,9 @@ Rien d'autre à installer : les skills sont **vendorisés** (copiés et épingl�
 
 ```
 AGENT.md                fichier maître (CLAUDE.md l'importe ; AGENTS.md, GEMINI.md = liens)
-studio.config.json      moteur par défaut, langue, validations humaines, télémétrie
+studio.config.json      chartes (moteur, Remotion autorisé ?), langue, validations humaines, zéro coût
 skills.manifest.json    sources des skills tiers  →  scripts/sync_skills.py  →  skills.lock.json
-design-system/          tokens.json + BRAND.md    →  scripts/build_tokens.py →  DESIGN.md, build/{tokens.css, theme.ts, brand.json, shorts-theme.json}
+design-system/brands/   perso/ et entreprise/ : tokens.json + BRAND.md → build_tokens.py → DESIGN.md, build/{tokens.css, theme.ts, brand.json, shorts-theme.json}
 .claude/skills/         37 skills tiers + 3 skills maison (studio-anti-slop, studio-design-system, studio-delivery-qa)
 .claude/agents/         monteur, motion-designer, designer, controle-qualite
 .claude/commands/       les commandes ci-dessus
@@ -57,9 +57,11 @@ inbox/                  rushes et références bruts (lecture seule pour l'agent
 
 Licences : voir [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Usage personnel : Remotion est gratuit. Politique **zéro coût** : tout se fait en local, aucun service payant (voir `AGENT.md` § 9).
 
-### Une charte, quatre formats
+### Deux chartes, quatre formats chacune
 
-`design-system/tokens.json` est la seule source. `build_tokens.py` génère ce que chaque outil lit nativement : `DESIGN.md` (Hallmark lit le corps, HyperFrames le frontmatter), `tokens.css` (web et HyperFrames), `theme.ts` (Remotion, avec easings et springs), `brand.json` (validé contre le schéma de ffmpeg-skill), `shorts-theme.json`. `new_project.py --apply-brand` les pose au bon endroit dans chaque projet.
+Deux chartes séparées : `design-system/brands/perso/` (projets personnels) et `design-system/brands/entreprise/` (projets d'entreprise). Chaque projet est rattaché à une seule (`--brand`). La charte entreprise utilise HyperFrames par défaut : Remotion y est bloqué tant que l'équipe n'est pas confirmée à 3 personnes ou moins, seuil au-delà duquel il devient payant.
+
+Dans chaque charte, `tokens.json` est la seule source. `build_tokens.py` génère ce que chaque outil lit nativement : `DESIGN.md` (Hallmark lit le corps, HyperFrames le frontmatter), `tokens.css` (web et HyperFrames), `theme.ts` (Remotion, avec easings et springs), `brand.json` (validé contre le schéma de ffmpeg-skill), `shorts-theme.json`. `new_project.py --apply-brand` les pose au bon endroit dans chaque projet.
 
 ## Anti-AI-slop
 
@@ -70,5 +72,5 @@ Licences : voir [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Usage person
 ```bash
 python3 scripts/sync_skills.py --check     # intégrité (hors ligne)
 python3 scripts/sync_skills.py --update    # dernière version des skills, lock réécrit
-python3 scripts/build_tokens.py            # régénère la charte après édition de tokens.json
+python3 scripts/build_tokens.py            # régénère les chartes après édition d'un tokens.json
 ```

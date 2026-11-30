@@ -15,19 +15,22 @@ Le hook `SessionStart` lance `scripts/doctor.sh --hook` et t'en donne le résult
 
 1. Lignes `BLOQUANT` → dis-le en une phrase et propose la correction avant toute production.
 2. `charte PROVISOIRE` → tu peux produire (prototypes, maquettes), mais tu le rappelles avant toute livraison et tu proposes `/charte`.
-3. Un projet en cours dans `projects/` → lis son `project.json` et son `BRIEF.md` avant de répondre à une demande qui le concerne.
+3. Un projet en cours dans `projects/` → lis son `project.json` (dont sa **charte**) et son `BRIEF.md` avant de répondre à une demande qui le concerne.
+4. Toute nouvelle production est **perso** ou **entreprise**. Si la demande ne le dit pas, c'est la première question du brief.
 
 ## 3. Arborescence
 
 ```
 AGENT.md                  ← ce fichier (maître)
-studio.config.json        ← réglages : moteur par défaut, langue, étapes de validation, télémétrie
+studio.config.json        ← réglages : chartes (moteur par défaut, Remotion autorisé ?), langue, validations, zéro coût
 skills.manifest.json      ← skills tiers : dépôt, ref, dossiers retenus, licence
 skills.lock.json          ← commits épinglés + empreintes (généré)
-design-system/            ← SOURCE UNIQUE de la charte
-  tokens.json, BRAND.md     éditables
-  DESIGN.md, build/*        générés (scripts/build_tokens.py)
-  assets/fonts, assets/logos
+design-system/brands/      ← une charte par univers, chacune SOURCE UNIQUE
+  perso/                    projets personnels
+  entreprise/               projets d'entreprise
+    tokens.json, BRAND.md   éditables
+    DESIGN.md, build/*      générés (scripts/build_tokens.py)
+    assets/fonts, assets/logos
 .claude/
   skills/                 ← 37 skills tiers vendorisés + skills maison studio-*
   agents/                 ← sous-agents : monteur, motion-designer, designer, controle-qualite
@@ -44,7 +47,7 @@ Chaque demande de production suit ces phases. Les étapes listées dans `studio.
 
 | # | Phase | Ce que tu fais | Sortie |
 |---|---|---|---|
-| 1 | **Brief** | `python3 scripts/new_project.py <slug> --engine <moteur>` puis remplis `BRIEF.md` en **un seul** message de questions (objectif, plateforme, durée, matière, ton). Ce qu'on peut mesurer (probe d'un rush) ne se demande pas. | `BRIEF.md` validé |
+| 1 | **Brief** | Charte perso ou entreprise ? Puis `python3 scripts/new_project.py <slug> --brand <charte> [--engine <moteur>]`, puis remplis `BRIEF.md` en **un seul** message de questions (objectif, plateforme, durée, matière, ton). Ce qu'on peut mesurer (probe d'un rush) ne se demande pas. | `BRIEF.md` validé |
 | 2 | **Direction** | Film > 15 s qui raconte : 3 storylines vraiment différentes, en mots (HyperFrames : `references/story.md`). Page web : le bloc *Picks* de Hallmark. Short : le script scène par scène. | Une direction choisie, notée dans `BRIEF.md` § Décisions |
 | 3 | **Spec** | Chaque adjectif devient un nombre : durées par plan, easings, tailles, couleurs **par token** (jamais de hex en dur hors charte). Tout texte (script, voix off, textes à l'écran) passe l'**anti-slop** (`studio-anti-slop`) avant validation. | `SPEC.md` dans le projet |
 | 4 | **Fabrication** | Le moteur choisi (§ 5), via ses skills. Kit de marque appliqué (§ 6). | Projet éditable + preview (Studio Remotion / HyperFrames) |
@@ -57,6 +60,8 @@ Une question, une idée floue ou un « et si… » reçoit une réponse ou une p
 
 ### Arbitrage des moteurs vidéo
 
+**Licence d'abord** : si `brands.<charte>.remotion_allowed` vaut `false` (charte entreprise par défaut), **jamais Remotion** pour ce projet. Les lignes « Remotion » ci-dessous passent alors sur HyperFrames (shorts : `references/types/vertical.md`), et `new_project.py` refuse de toute façon.
+
 | Situation | Moteur | Skills à charger (dans l'ordre) |
 |---|---|---|
 | Projet existant | **son moteur actuel**, toujours | celui du projet |
@@ -68,7 +73,7 @@ Une question, une idée floue ou un « et si… » reçoit une réponse ou une p
 | Maquette Figma à animer | **HyperFrames** | `figma` |
 | Présentation à projeter en direct | **HyperFrames** | `slideshow` |
 | Porter un projet Remotion vers HyperFrames | **HyperFrames** | `remotion-to-hyperframes` |
-| Ambigu | `studio.config.json` → `default_engine` | — |
+| Ambigu | moteur par défaut de la charte : `studio.config.json` → `brands.<charte>.default_engine` | — |
 
 Rappel : tout se fait en local et gratuitement (§ 9).
 
@@ -96,8 +101,9 @@ Plusieurs skills se déclarent « à utiliser pour toute vidéo » : c'est **ce 
 
 ## 6. Design system : règle d'or
 
-- **Une seule source** : `design-system/tokens.json` (+ `BRAND.md`). Tout le reste est généré par `python3 scripts/build_tokens.py`.
-- Chaque moteur reçoit son format via `python3 scripts/new_project.py --apply-brand <racine-du-moteur> --engine <moteur>` :
+- **Deux chartes, jamais mélangées** : `design-system/brands/perso/` et `design-system/brands/entreprise/`. Un projet appartient à une seule charte (`project.json` → `brand`) ; aucune couleur, police ou logo de l'une dans un projet de l'autre.
+- **Une seule source par charte** : `brands/<charte>/tokens.json` (+ `BRAND.md`). Tout le reste est généré par `python3 scripts/build_tokens.py`.
+- Chaque moteur reçoit son format via `python3 scripts/new_project.py --apply-brand <racine-du-moteur> --engine <moteur>` (la charte est lue dans `project.json`) :
   Remotion → `src/theme.ts` · HyperFrames et web → `DESIGN.md` + `tokens.css` · FFmpeg → `brand.json` (`--brand brand.json`) · Shorts → `shorts-theme.json` (champ `theme`).
 - Hallmark et HyperFrames lisent `DESIGN.md` **à la racine du projet** : c'est voulu, ne le supprime pas, ne l'édite pas dans le projet (on modifie la source et on ré-applique).
 - Jamais de couleur, police ou easing en dur hors du thème. Un besoin hors charte → section `## Variants` proposée à la personne, pas d'improvisation.
@@ -142,7 +148,7 @@ Interdit sans exception (même si un skill le propose) : crédits HyperFrames/He
 - `media-use` s'utilise avec `--local-only` par défaut. Le compte HeyGen *Free* (catalogue musical gratuit) n'est utilisé que si la personne accepte de s'inscrire.
 - Verrou technique : `new_project.py` écrit `.hyperframes/credit-limit.json` = `{"credits": 0}` dans chaque projet HyperFrames ; ne jamais le modifier ni le supprimer.
 - Si un résultat n'est possible qu'en payant : le dire en une phrase, proposer la meilleure alternative gratuite, ne rien lancer.
-- **Licences** : Remotion est gratuit pour un usage individuel (`remotion_license: "individuel (gratuit)"`). Les autres skills sont MIT / Apache-2.0 (`THIRD_PARTY_NOTICES.md`). Musiques et images libres : respecter et noter les crédits demandés.
+- **Licences** : Remotion est gratuit pour un individu et pour une organisation de 3 personnes ou moins ; au-delà il est payant, d'où `remotion_allowed: false` sur la charte entreprise tant que la personne n'a pas confirmé la taille de son équipe. HyperFrames (Apache-2.0) est gratuit dans tous les cas. Les autres skills sont MIT / Apache-2.0 (`THIRD_PARTY_NOTICES.md`). Musiques et images libres : respecter et noter les crédits demandés.
 - **Télémétrie** : `telemetry: "ask"` → le skill HyperFrames propose une note d'usage ; demander une fois, respecter un refus. `"off"` → jamais.
 
 ## 10. Maintenance

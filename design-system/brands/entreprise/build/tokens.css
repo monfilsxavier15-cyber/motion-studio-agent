@@ -1,23 +1,23 @@
-/* Généré par scripts/build_tokens.py depuis design-system/tokens.json — ne pas éditer. */
+/* Généré par scripts/build_tokens.py depuis design-system/brands/<marque>/tokens.json — ne pas éditer. */
 :root {
-  --color-paper: #0F1013;
-  --color-paper-2: #17191E;
-  --color-paper-3: #22252C;
-  --color-ink: #F2EFE9;
-  --color-ink-2: #C9C5BD;
-  --color-muted: #8A867E;
-  --color-rule: #2E3139;
-  --color-accent: #FF5B2E;
-  --color-accent-ink: #0F1013;
-  --color-focus: #FFB199;
+  --color-paper: #F7F6F3;
+  --color-paper-2: #EEECE7;
+  --color-paper-3: #E2DFD8;
+  --color-ink: #16181D;
+  --color-ink-2: #3A3D45;
+  --color-muted: #5E616B;
+  --color-rule: #D3D0C8;
+  --color-accent: #1F4FD8;
+  --color-accent-ink: #FFFFFF;
+  --color-focus: #1F4FD8;
   --font-display: "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --weight-display: 800;
   --weight-body: 400;
   --weight-mono: 500;
-  --radius-card: 12px;
-  --radius-pill: 999px;
+  --radius-card: 6px;
+  --radius-pill: 6px;
   --space-unit: 8px;
   --ease-standard: cubic-bezier(0.2, 0.0, 0.0, 1.0);
   --ease-enter: cubic-bezier(0.16, 1.0, 0.3, 1.0);

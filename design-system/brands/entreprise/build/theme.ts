@@ -1,31 +1,31 @@
-// Généré par scripts/build_tokens.py depuis design-system/tokens.json — ne pas éditer.
+// Généré par scripts/build_tokens.py depuis design-system/brands/<marque>/tokens.json — ne pas éditer.
 // Usage : import {theme, ease, sec} from "./theme";
 //   interpolate(frame, [0, sec(theme.motion.duration.base)], [0, 1], {easing: ease.enter, extrapolateLeft: "clamp", extrapolateRight: "clamp"})
 //   spring({frame, fps, config: theme.motion.spring.snappy})
 import { Easing } from "remotion";
 
 export const theme = {
-  name: "Studio \u2014 design system provisoire",
+  name: "Entreprise \u2014 charte provisoire",
   colors: {
-    paper: "#0F1013",
-    paper2: "#17191E",
-    paper3: "#22252C",
-    ink: "#F2EFE9",
-    ink2: "#C9C5BD",
-    muted: "#8A867E",
-    rule: "#2E3139",
-    accent: "#FF5B2E",
-    accentInk: "#0F1013",
-    focus: "#FFB199"
+    paper: "#F7F6F3",
+    paper2: "#EEECE7",
+    paper3: "#E2DFD8",
+    ink: "#16181D",
+    ink2: "#3A3D45",
+    muted: "#5E616B",
+    rule: "#D3D0C8",
+    accent: "#1F4FD8",
+    accentInk: "#FFFFFF",
+    focus: "#1F4FD8"
   },
   fonts: {
     display: { family: "Inter", weight: 800, stack: "\"Inter\", system-ui, sans-serif", file: null },
     body: { family: "Inter", weight: 400, stack: "\"Inter\", system-ui, sans-serif", file: null },
     mono: { family: "JetBrains Mono", weight: 500, stack: "\"JetBrains Mono\", ui-monospace, monospace", file: null }
   },
-  radius: {"card": 12, "pill": 999},
+  radius: {"card": 6, "pill": 6},
   motion: {
-    character: "brisk",
+    character: "calm",
     current: "left",
     duration: {"fast": 0.2, "base": 0.45, "slow": 0.8, "exit": 0.3},
     stagger: 0.08,

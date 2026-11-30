@@ -12,7 +12,7 @@ Outils (`ffmpeg-skill`, chemins depuis la racine du dépôt) : `S=.claude/skills
 ```bash
 python3 $S/probe.py <rendu> --compact
 python3 $S/check.py <rendu> --platform <youtube|reels|tiktok|shorts|linkedin|x> --lufs <cible> --tp <true-peak> --json-brief
-python3 $S/loudness.py <rendu> --measure-only --json-brief   # mesure seule ; cibles : design-system/tokens.json → video.loudness
+python3 $S/loudness.py <rendu> --measure-only --json-brief   # mesure seule ; cibles : design-system/brands/<charte>/tokens.json → video.loudness
 ```
 
 Bloquant : résolution ou ratio ≠ `project.json`, fps ≠ charte, durée hors brief, loudness hors ±1 LU de la cible, true peak > cible, images noires ou figées non voulues, silence non voulu, piste audio absente quand attendue, échec d'un rang `check.py`.
@@ -25,7 +25,7 @@ python3 $S/look.py <rendu> --safe <plateforme> -o projects/<slug>/review/safe.pn
 ```
 
 Regarder les images (sans vision : écrire « pixels non inspectés »). Vérifier :
-- **Charte** : seules les couleurs/polices de `DESIGN.md` ; logo conforme ; aucun hex étranger.
+- **Charte** : seules les couleurs/polices du `DESIGN.md` du projet, celui de **sa** charte (`project.json` → `brand`) ; logo conforme ; rien de l'autre charte.
 - **Lisibilité** : texte dans le title-safe, contraste suffisant, rien de tronqué, pas de coquille, durée de lecture suffisante (~3 mots/s minimum à l'écran).
 - **Motion** : raccords en mouvement et dans le même sens, pas de flash blanc à une coupe, pas d'élément qui « flotte » sans raison, sorties propres.
 - **Son** : musique sous la voix (ducking), pas de clic aux coupes, fin non abrupte.

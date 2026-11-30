@@ -1,6 +1,19 @@
 {
   "$comment": "Réglages du studio lus par l'agent (voir AGENT.md § Réglages). Modifiables sans toucher au reste.",
-  "default_engine": "remotion",
+  "usage": "projets personnels et projets d'entreprise, chacun avec sa charte",
+  "brands": {
+    "perso": {
+      "label": "Projets personnels",
+      "default_engine": "remotion",
+      "remotion_allowed": true
+    },
+    "entreprise": {
+      "label": "Projets d'entreprise",
+      "default_engine": "hyperframes",
+      "remotion_allowed": false,
+      "$why": "Remotion est payant pour une organisation de plus de 3 personnes. Passer remotion_allowed à true seulement si l'entreprise compte 3 personnes ou moins."
+    }
+  },
   "language": "fr",
   "default_format": "landscape",
   "human_gates": [
@@ -8,10 +21,9 @@
     "storyline",
     "preview_before_final_render"
   ],
-  "telemetry": "ask",
-  "remotion_license": "individuel (gratuit)",
-  "deliver_to": "projects/<slug>/renders/",
-  "usage": "personnel — création pour mes propres projets",
   "paid_services": "never",
-  "render": "local"
+  "render": "local",
+  "telemetry": "ask",
+  "remotion_license": "gratuit pour un individu et pour une organisation de 3 personnes ou moins",
+  "deliver_to": "projects/<slug>/renders/"
 }

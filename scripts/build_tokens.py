@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Génère toutes les déclinaisons du design system depuis design-system/tokens.json + BRAND.md.
+"""Génère les déclinaisons de chaque charte depuis design-system/brands/<marque>/tokens.json + BRAND.md.
 
-Sorties (ne jamais les éditer à la main) :
-  design-system/DESIGN.md              lu par Hallmark (corps) et HyperFrames (frontmatter YAML)
-  design-system/build/tokens.css       variables CSS : web, HyperFrames, slides
-  design-system/build/theme.ts         objet thème Remotion (couleurs, polices, easings, springs)
-  design-system/build/brand.json       charte pour ffmpeg-skill (--brand brand.json)
-  design-system/build/shorts-theme.json  thème pour remotion-shorts-skill
+Sorties par charte (ne jamais les éditer à la main), dans design-system/brands/<marque>/ :
+  DESIGN.md                lu par Hallmark (corps) et HyperFrames (frontmatter YAML)
+  build/tokens.css         variables CSS : web, HyperFrames, slides
+  build/theme.ts           objet thème Remotion (couleurs, polices, easings, springs)
+  build/brand.json         charte pour ffmpeg-skill (--brand brand.json)
+  build/shorts-theme.json  thème pour remotion-shorts-skill
 
-Usage : python3 scripts/build_tokens.py [--check]   (--check : échoue si les sorties sont périmées)
+Usage : python3 scripts/build_tokens.py [--brand perso] [--check]
+  sans --brand : toutes les chartes ; --check : échoue si une sortie est périmée
 """
 from __future__ import annotations
 
@@ -18,11 +19,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DS = ROOT / "design-system"
-BUILD = DS / "build"
+BRANDS = ROOT / "design-system" / "brands"
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
 SHORTS_FONTS = {"Anton", "Poppins", "Inter"}
-GENERATED = "Généré par scripts/build_tokens.py depuis design-system/tokens.json — ne pas éditer."
+GENERATED = "Généré par scripts/build_tokens.py depuis design-system/brands/<marque>/tokens.json — ne pas éditer."
 
 
 def luminance(hex_: str) -> float:
@@ -82,7 +82,7 @@ def build_css(t: dict) -> str:
     lines = [f"/* {GENERATED} */"]
     for role, spec in f.items():
         if spec.get("file"):
-            lines.append(f'@font-face {{ font-family: "{spec["family"]}"; src: url("../{asset_name(spec["file"])}"); '
+            lines.append(f'@font-face {{ font-family: "{spec["family"]}"; src: url("{asset_name(spec["file"])}"); '
                          f'font-weight: {spec["weight"]}; font-display: block; }}')
     lines.append(":root {")
     lines += [f"  --color-{k}: {val};" for k, val in c.items()]
@@ -181,7 +181,7 @@ def yq(s) -> str:
     return json.dumps(s, ensure_ascii=False)
 
 
-def build_design_md(t: dict, brand_md: str) -> str:
+def build_design_md(t: dict, brand_md: str, brand_id: str) -> str:
     c, f, m, v, meta = t["color"], t["font"], t["motion"], t["video"], t["meta"]
     ts = t["type_scale"]
     fm = ["---", "version: alpha", f"name: {yq(meta['name'])}",
@@ -203,7 +203,7 @@ def build_design_md(t: dict, brand_md: str) -> str:
     body = f"""# Design: {meta['name']}
 
 The locked system. Every Hallmark run reads this first and pages share it. Change it on purpose; the file is the rule.
-Ce fichier est **généré** : on modifie `design-system/tokens.json` et `design-system/BRAND.md`, puis `python3 scripts/build_tokens.py`.
+Charte : **{brand_id}**. Ce fichier est **généré** : on modifie `design-system/brands/{brand_id}/tokens.json` et `BRAND.md`, puis `python3 scripts/build_tokens.py`.
 
 ## System
 - Genre: {meta['genre']}
@@ -243,39 +243,59 @@ Ce fichier est **généré** : on modifie `design-system/tokens.json` et `design
 {brand_md.strip()}
 
 ## Exports
-`tokens.css` (web, HyperFrames), `theme.ts` (Remotion), `brand.json` (ffmpeg-skill `--brand`), `shorts-theme.json` (remotion-shorts-skill `theme`). Générés dans `design-system/build/`, copiés dans chaque projet par `scripts/new_project.py`.
+`tokens.css` (web, HyperFrames), `theme.ts` (Remotion), `brand.json` (ffmpeg-skill `--brand`), `shorts-theme.json` (remotion-shorts-skill `theme`). Générés dans `design-system/brands/{brand_id}/build/`, copiés dans chaque projet par `scripts/new_project.py`.
 """
     return "\n".join(fm) + body
 
 
-def main() -> int:
-    check_only = "--check" in sys.argv
-    t = json.loads((DS / "tokens.json").read_text())
+def brand_ids() -> list[str]:
+    return sorted(d.name for d in BRANDS.iterdir() if (d / "tokens.json").is_file())
+
+
+def build_brand(brand_id: str, check_only: bool) -> bool:
+    """Construit (ou vérifie) une charte. Renvoie True si tout est à jour / écrit."""
+    bdir = BRANDS / brand_id
+    build = bdir / "build"
+    t = json.loads((bdir / "tokens.json").read_text())
     warns = validate(t)
-    brand_md = re.sub(r"<!--.*?-->", "", (DS / "BRAND.md").read_text(), flags=re.S)
+    brand_md = re.sub(r"<!--.*?-->", "", (bdir / "BRAND.md").read_text(), flags=re.S)
     outputs = {
-        DS / "DESIGN.md": build_design_md(t, brand_md),
-        BUILD / "tokens.css": build_css(t),
-        BUILD / "theme.ts": build_ts(t),
-        BUILD / "brand.json": json.dumps(build_brand_json(t), indent=2, ensure_ascii=False) + "\n",
-        BUILD / "shorts-theme.json": json.dumps(build_shorts(t), indent=2, ensure_ascii=False) + "\n",
+        bdir / "DESIGN.md": build_design_md(t, brand_md, brand_id),
+        build / "tokens.css": build_css(t),
+        build / "theme.ts": build_ts(t),
+        build / "brand.json": json.dumps(build_brand_json(t), indent=2, ensure_ascii=False) + "\n",
+        build / "shorts-theme.json": json.dumps(build_shorts(t), indent=2, ensure_ascii=False) + "\n",
     }
     stale = [p for p, s in outputs.items() if not p.exists() or p.read_text() != s]
     if check_only:
         for p in stale:
             print(f"périmé : {p.relative_to(ROOT)}")
-        if not stale:
-            print("Design system à jour.")
-        return 1 if stale else 0
-    BUILD.mkdir(parents=True, exist_ok=True)
+        return not stale
+    build.mkdir(parents=True, exist_ok=True)
+    print(f"[{brand_id}] {t['meta']['name']}")
     for p, s in outputs.items():
         p.write_text(s)
         print(f"  ✓ {p.relative_to(ROOT)}")
     for w in warns:
         print(f"  ! {w}")
     if t["meta"]["status"] == "placeholder":
-        print("  ! meta.status = placeholder : charte provisoire, à remplacer par la vraie marque.")
-    return 0
+        print("  ! meta.status = placeholder : charte provisoire, à remplacer par la vraie charte.")
+    return True
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    check_only = "--check" in args
+    ids = brand_ids()
+    if "--brand" in args:
+        wanted = args[args.index("--brand") + 1]
+        if wanted not in ids:
+            raise SystemExit(f"Charte inconnue : {wanted} (disponibles : {', '.join(ids)})")
+        ids = [wanted]
+    ok = all([build_brand(b, check_only) for b in ids])
+    if check_only and ok:
+        print(f"Chartes à jour : {', '.join(ids)}.")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

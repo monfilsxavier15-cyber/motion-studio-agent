@@ -35,19 +35,30 @@ if python3 scripts/sync_skills.py --check >/dev/null 2>&1; then lines+=("✓ $sk
 else warns+=("skills non conformes au lock — python3 scripts/sync_skills.py --check pour le détail"); fi
 if python3 scripts/build_tokens.py --check >/dev/null 2>&1; then lines+=("✓ design system généré à jour")
 else warns+=("design system périmé — lancer python3 scripts/build_tokens.py"); fi
-ds_status=$(python3 -c 'import json;t=json.load(open("design-system/tokens.json"));print(t["meta"]["status"]+" · "+t["meta"]["name"])' 2>/dev/null)
-case "$ds_status" in placeholder*) warns+=("charte PROVISOIRE ($ds_status) — demander la vraie charte avant une livraison client");; esac
-engine=$(python3 -c 'import json;print(json.load(open("studio.config.json"))["default_engine"])' 2>/dev/null || echo "?")
+ds_status=$(python3 - <<'PY' 2>/dev/null
+import json, pathlib
+cfg = json.load(open("studio.config.json")).get("brands", {})
+out = []
+for d in sorted(pathlib.Path("design-system/brands").iterdir()):
+    if (d / "tokens.json").is_file():
+        m = json.load(open(d / "tokens.json"))["meta"]
+        b = cfg.get(d.name, {})
+        rem = "" if b.get("remotion_allowed", True) else ", Remotion bloqué"
+        out.append(f"{d.name}={m['status']} (moteur {b.get('default_engine', '?')}{rem})")
+print(" · ".join(out))
+PY
+)
+case "$ds_status" in *placeholder*) warns+=("charte(s) PROVISOIRE(S) — demander la vraie charte avant une livraison (/charte)");; esac
 active=$(ls -d projects/*/ 2>/dev/null | wc -l | tr -d ' ')
 
 if [ "$MODE" = "--hook" ]; then
-  echo "[studio] prêt · $skills_total skills · moteur par défaut : $engine · charte : ${ds_status:-?} · $active projet(s) dans projects/"
+  echo "[studio] prêt · $skills_total skills · chartes : ${ds_status:-?} · $active projet(s) dans projects/"
   [ $fails -gt 0 ] && printf '[studio] BLOQUANT : %s\n' "${lines[@]}" | grep '✗'
   for w in "${warns[@]+"${warns[@]}"}"; do echo "[studio] ⚠ $w"; done
   exit 0
 fi
 echo "== Studio doctor =="; printf '%s\n' "${lines[@]}"
 for w in "${warns[@]+"${warns[@]}"}"; do echo "! $w"; done
-echo "Moteur par défaut : $engine · Charte : ${ds_status:-?} · Projets : $active"
+echo "Chartes : ${ds_status:-?} · Projets : $active"
 [ $fails -eq 0 ] && echo "Prêt." || echo "$fails prérequis bloquant(s)."
 exit $([ $fails -eq 0 ] && echo 0 || echo 1)

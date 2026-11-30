@@ -1,7 +1,7 @@
 <!-- Texte libre de la marque, injecté tel quel dans DESIGN.md (section « Marque »).
      Les valeurs (couleurs, polices, timings) vont dans tokens.json, pas ici. -->
 
-**Statut : provisoire.** Ce design system est un placeholder neutre. Tant que `tokens.json` → `meta.status` vaut `placeholder`, l'agent le signale et demande la vraie charte avant toute livraison client.
+**Statut : provisoire.** Charte des projets personnels. Ce design system est un placeholder neutre. Tant que `tokens.json` → `meta.status` vaut `placeholder`, l'agent le signale et demande la vraie charte avant toute livraison client.
 
 ### Positionnement
 - À remplir : qui parle, à qui, pour quoi faire (une phrase chacun).

@@ -27,8 +27,8 @@
     "deny": [
       "Write(inbox/**)",
       "Edit(inbox/**)",
-      "Edit(design-system/DESIGN.md)",
-      "Edit(design-system/build/**)",
+      "Edit(design-system/brands/*/DESIGN.md)",
+      "Edit(design-system/brands/*/build/**)",
       "Edit(skills.lock.json)"
     ]
   }
