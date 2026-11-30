@@ -5,25 +5,25 @@
 import { Easing } from "remotion";
 
 export const theme = {
-  name: "Entreprise \u2014 charte provisoire",
+  name: "Adoma \u2014 charte entreprise",
   colors: {
-    paper: "#F7F6F3",
-    paper2: "#EEECE7",
-    paper3: "#E2DFD8",
-    ink: "#16181D",
-    ink2: "#3A3D45",
-    muted: "#5E616B",
-    rule: "#D3D0C8",
-    accent: "#1F4FD8",
+    paper: "#FFFFFF",
+    paper2: "#F2F2F2",
+    paper3: "#D9D9D9",
+    ink: "#272727",
+    ink2: "#4B4B4B",
+    muted: "#4B4B4B",
+    rule: "#D9D9D9",
+    accent: "#E30613",
     accentInk: "#FFFFFF",
-    focus: "#1F4FD8"
+    focus: "#B91818"
   },
   fonts: {
-    display: { family: "Inter", weight: 800, stack: "\"Inter\", system-ui, sans-serif", file: null },
-    body: { family: "Inter", weight: 400, stack: "\"Inter\", system-ui, sans-serif", file: null },
+    display: { family: "Anek Latin", weight: 700, stack: "\"Anek Latin\", Arial, sans-serif", file: "assets/fonts/AnekLatin-Bold.ttf" },
+    body: { family: "Inter", weight: 400, stack: "\"Inter\", Arial, sans-serif", file: "assets/fonts/Inter-Regular.ttf" },
     mono: { family: "JetBrains Mono", weight: 500, stack: "\"JetBrains Mono\", ui-monospace, monospace", file: null }
   },
-  radius: {"card": 6, "pill": 6},
+  radius: {"card": 3, "pill": 3},
   motion: {
     character: "calm",
     current: "left",
@@ -35,7 +35,7 @@ export const theme = {
     bouncy: {"damping": 10, "stiffness": 120, "mass": 0.8}
     },
   },
-  video: {"fps": 30, "formats": {"landscape": [1920, 1080], "vertical": [1080, 1920], "square": [1080, 1080], "portrait": [1080, 1350]}, "safe": {"action": 0.9, "title": 0.8}, "loudness": {"lufs": -14, "true_peak": -1}, "captions": {"font": "body", "weight": 700, "size_px_1080": 72, "position": "bottom", "animate": "pop", "max_words": 4, "box": false, "outline_px": 2}, "logo": {"file": null, "position": "top-right", "opacity": 0.9, "width_px_1080": 160}, "texture": {"grain": 0.04, "vignette": 0.25}},
+  video: {"fps": 30, "formats": {"landscape": [1920, 1080], "vertical": [1080, 1920], "square": [1080, 1080], "portrait": [1080, 1350]}, "safe": {"action": 0.9, "title": 0.8}, "loudness": {"lufs": -14, "true_peak": -1}, "captions": {"font": "body", "weight": 700, "size_px_1080": 72, "position": "bottom", "animate": "pop", "max_words": 4, "box": false, "outline_px": 2}, "logo": {"file": "assets/logos/cdc-habitat-adoma.png", "position": "top-right", "opacity": 1.0, "width_px_1080": 220}, "texture": {"grain": 0.0, "vignette": 0.0}},
 } as const;
 
 export const ease = {

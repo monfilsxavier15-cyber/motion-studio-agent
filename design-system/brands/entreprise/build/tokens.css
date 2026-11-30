@@ -1,23 +1,25 @@
 /* Généré par scripts/build_tokens.py depuis design-system/brands/<marque>/tokens.json — ne pas éditer. */
+@font-face { font-family: "Anek Latin"; src: url("assets/fonts/AnekLatin-Bold.ttf"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Regular.ttf"); font-weight: 400; font-display: block; }
 :root {
-  --color-paper: #F7F6F3;
-  --color-paper-2: #EEECE7;
-  --color-paper-3: #E2DFD8;
-  --color-ink: #16181D;
-  --color-ink-2: #3A3D45;
-  --color-muted: #5E616B;
-  --color-rule: #D3D0C8;
-  --color-accent: #1F4FD8;
+  --color-paper: #FFFFFF;
+  --color-paper-2: #F2F2F2;
+  --color-paper-3: #D9D9D9;
+  --color-ink: #272727;
+  --color-ink-2: #4B4B4B;
+  --color-muted: #4B4B4B;
+  --color-rule: #D9D9D9;
+  --color-accent: #E30613;
   --color-accent-ink: #FFFFFF;
-  --color-focus: #1F4FD8;
-  --font-display: "Inter", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  --color-focus: #B91818;
+  --font-display: "Anek Latin", Arial, sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --weight-display: 800;
+  --weight-display: 700;
   --weight-body: 400;
   --weight-mono: 500;
-  --radius-card: 6px;
-  --radius-pill: 6px;
+  --radius-card: 3px;
+  --radius-pill: 3px;
   --space-unit: 8px;
   --ease-standard: cubic-bezier(0.2, 0.0, 0.0, 1.0);
   --ease-enter: cubic-bezier(0.16, 1.0, 0.3, 1.0);

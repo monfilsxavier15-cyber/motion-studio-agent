@@ -1,7 +1,7 @@
 {
-  "bg": "#F7F6F3",
-  "fg": "#16181D",
-  "accent": "#1F4FD8",
+  "bg": "#FFFFFF",
+  "fg": "#272727",
+  "accent": "#E30613",
   "accentText": "#FFFFFF",
   "font": "Inter",
   "uppercase": false

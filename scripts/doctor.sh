@@ -48,7 +48,7 @@ for d in sorted(pathlib.Path("design-system/brands").iterdir()):
 print(" · ".join(out))
 PY
 )
-case "$ds_status" in *placeholder*) warns+=("charte(s) PROVISOIRE(S) — demander la vraie charte avant une livraison (/charte)");; esac
+case "$ds_status" in *placeholder*|*draft*) warns+=("charte(s) PROVISOIRE(S) ou BROUILLON — à faire valider avant une livraison (/charte)");; esac
 active=$(ls -d projects/*/ 2>/dev/null | wc -l | tr -d ' ')
 
 if [ "$MODE" = "--hook" ]; then

@@ -134,7 +134,7 @@ def main() -> int:
         raise SystemExit(f"{proj.relative_to(ROOT)} existe déjà. Pour ré-appliquer la charte : --apply-brand {proj.relative_to(ROOT)}")
     tokens = json.loads((BRANDS / a.brand / "tokens.json").read_text())
     w, h = tokens["video"]["formats"][a.format]
-    for sub in ("assets/footage", "assets/audio", "assets/images", "renders", "review"):
+    for sub in ("assets/footage", "assets/audio", "assets/images", "renders/work", "review"):
         (proj / sub).mkdir(parents=True)
     (proj / "BRIEF.md").write_text(BRIEF.format(slug=a.slug, brand=a.brand, label=policy.get("label", a.brand),
                                                 engine=engine, fmt=f"{a.format} {w}×{h}"))

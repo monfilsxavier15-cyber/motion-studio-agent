@@ -1,18 +1,18 @@
 {
-  "font": "Inter",
-  "font_file": null,
+  "font": "Anek Latin",
+  "font_file": "assets/fonts/AnekLatin-Bold.ttf",
   "colors": {
-    "primary": "1F4FD8",
-    "text": "16181D",
-    "outline": "F7F6F3",
-    "background": "F7F6F3",
-    "accent": "1F4FD8",
-    "upcoming": "5E616B"
+    "primary": "E30613",
+    "text": "272727",
+    "outline": "FFFFFF",
+    "background": "FFFFFF",
+    "accent": "E30613",
+    "upcoming": "4B4B4B"
   },
-  "logo": null,
+  "logo": "assets/logos/cdc-habitat-adoma.png",
   "logo_position": "top-right",
-  "logo_scale": 160,
-  "logo_opacity": 0.9,
+  "logo_scale": 220,
+  "logo_opacity": 1.0,
   "safe_margin": 54,
   "styles": {
     "caption": {

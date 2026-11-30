@@ -1,24 +1,24 @@
 ---
 version: alpha
-name: "Entreprise — charte provisoire"
-description: "Design system du studio (placeholder). Généré par scripts/build_tokens.py depuis design-system/brands/<marque>/tokens.json — ne pas éditer."
+name: "Adoma — charte entreprise"
+description: "Design system du studio (draft). Généré par scripts/build_tokens.py depuis design-system/brands/<marque>/tokens.json — ne pas éditer."
 unit: the frame — 1920×1080 primary; 1080×1920, 1080×1080 and 1080×1350 documented
 
 colors:
-  paper: "#F7F6F3"
-  paper-2: "#EEECE7"
-  paper-3: "#E2DFD8"
-  ink: "#16181D"
-  ink-2: "#3A3D45"
-  muted: "#5E616B"
-  rule: "#D3D0C8"
-  accent: "#1F4FD8"
+  paper: "#FFFFFF"
+  paper-2: "#F2F2F2"
+  paper-3: "#D9D9D9"
+  ink: "#272727"
+  ink-2: "#4B4B4B"
+  muted: "#4B4B4B"
+  rule: "#D9D9D9"
+  accent: "#E30613"
   accent-ink: "#FFFFFF"
-  focus: "#1F4FD8"
+  focus: "#B91818"
 
 typography:
-  hero-title: { fontFamily: "Inter", cqw: 7.0, weight: 800, lineHeight: 0.95 }
-  section-headline: { fontFamily: "Inter", cqw: 4.2, weight: 800, lineHeight: 1.0 }
+  hero-title: { fontFamily: "Anek Latin", cqw: 7.0, weight: 700, lineHeight: 0.95 }
+  section-headline: { fontFamily: "Anek Latin", cqw: 4.2, weight: 700, lineHeight: 1.0 }
   body: { fontFamily: "Inter", cqw: 1.6, weight: 400, lineHeight: 1.4 }
   caption: { fontFamily: "Inter", px: 72, weight: 700 }
   code: { fontFamily: "JetBrains Mono", cqw: 1.6, weight: 500 }
@@ -29,14 +29,14 @@ spacing:
 
 components:
   card:
-    rounded: "6px"
+    rounded: "3px"
     background: "{colors.paper-2}"
   pill:
-    rounded: "6px"
+    rounded: "3px"
     background: "{colors.accent}"
     color: "{colors.accent-ink}"
 ---
-# Design: Entreprise — charte provisoire
+# Design: Adoma — charte entreprise
 
 The locked system. Every Hallmark run reads this first and pages share it. Change it on purpose; the file is the rule.
 Charte : **entreprise**. Ce fichier est **généré** : on modifie `design-system/brands/entreprise/tokens.json` et `BRAND.md`, puis `python3 scripts/build_tokens.py`.
@@ -44,30 +44,30 @@ Charte : **entreprise**. Ce fichier est **généré** : on modifie `design-syste
 ## System
 - Genre: modern-minimal
 - Shape of the first page: (choisie par projet)
-- Theme: custom (vibe: "clair, sobre, institutionnel, un bleu signal")
-- Status: placeholder · version 0.1.0
+- Theme: custom (vibe: "institutionnel, blanc et gris, un rouge signal")
+- Status: draft · version 0.2.0
 
 ## Tokens
 `tokens.css` (copié à côté de ce fichier dans chaque projet) is the source of truth for the web. The roles:
 ```css
 :root {
-  --color-paper: #F7F6F3;
-  --color-paper-2: #EEECE7;
-  --color-paper-3: #E2DFD8;
-  --color-ink: #16181D;
-  --color-ink-2: #3A3D45;
-  --color-muted: #5E616B;
-  --color-rule: #D3D0C8;
-  --color-accent: #1F4FD8;
+  --color-paper: #FFFFFF;
+  --color-paper-2: #F2F2F2;
+  --color-paper-3: #D9D9D9;
+  --color-ink: #272727;
+  --color-ink-2: #4B4B4B;
+  --color-muted: #4B4B4B;
+  --color-rule: #D9D9D9;
+  --color-accent: #E30613;
   --color-accent-ink: #FFFFFF;
-  --color-focus: #1F4FD8;
-  --font-display: "Inter", system-ui, sans-serif;  --font-body: "Inter", system-ui, sans-serif;  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --radius-card: 6px;  --radius-pill: 6px;
+  --color-focus: #B91818;
+  --font-display: "Anek Latin", Arial, sans-serif;  --font-body: "Inter", Arial, sans-serif;  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-card: 3px;  --radius-pill: 3px;
 }
 ```
 
 ## Controls
-- Primary: fill `accent`, text `accent-ink` · radius 6px
+- Primary: fill `accent`, text `accent-ink` · radius 3px
 - Secondary: outline `ink` · same radius and height
 
 ## Motion
@@ -81,26 +81,35 @@ Charte : **entreprise**. Ce fichier est **généré** : on modifie `design-syste
 - Safe zones: action 90 %, title 80 %.
 - Loudness: -14 LUFS intégré, true peak -1 dBTP.
 - Captions: `Inter` 700, 72 px @1080, bottom, animation `pop`, ≤ 4 mots par groupe.
-- Logo: aucun (à fournir) · top-right · opacité 0.9.
-- Texture: grain 0.04, vignette 0.25.
+- Logo: assets/logos/cdc-habitat-adoma.png · top-right · opacité 1.0.
+- Texture: grain 0.0, vignette 0.0.
 
 ## Marque
-**Statut : provisoire.** Charte des projets d'entreprise. Ce design system est un placeholder neutre. Tant que `tokens.json` → `meta.status` vaut `placeholder`, l'agent le signale et demande la vraie charte avant toute livraison client.
+**Statut : brouillon (draft), à valider.** Charte des projets d'entreprise **Adoma** (groupe CDC Habitat), relevée sur le site officiel www.adoma.cdc-habitat.fr le 30/11/2026. Ce n'est pas la charte remise par la direction de la communication : dès qu'elle est disponible, elle remplace ces relevés.
 
-### Positionnement
-- À remplir : qui parle, à qui, pour quoi faire (une phrase chacun).
+### Ce qui vient du site officiel
+- Rouge principal `#E30613` (variable `--color-main`), rouge foncé `#B91818` (`--color-main-dark`), rouge clair `#FED2D5` (`--color-main-light`).
+- Gris `#F2F2F2`, `#D9D9D9`, `#848484`, `#4B4B4B` (`--grey-100` à `--grey-400`), texte `#272727`.
+- Titres en **Anek Latin**, gras (700). Angles droits ou arrondis de 3 px.
+- Logo en co-marquage « cdc habitat · Adoma · Caisse des Dépôts Groupe ».
+
+### Ce qui est une substitution
+- Le texte courant du site est en **Helvetica Now** (police commerciale Monotype, non libre). Il est remplacé par **Inter** (OFL, gratuite). Si l'entreprise dispose d'une licence Helvetica Now couvrant la vidéo, déposer les fichiers dans `assets/fonts/` et mettre à jour `font.body`.
+- `#848484` sert uniquement aux éléments décoratifs : son contraste sur blanc (3,7:1) est insuffisant pour du texte.
+
+### Logo
+- Fichier provisoire `assets/logos/cdc-habitat-adoma.png` : 460×128 px, issu du site, **trop petit pour un plein écran**. Demander à la communication la version vectorielle (SVG ou PDF) et ses règles d'usage (zone de protection, taille minimale, versions monochromes).
+- Ne jamais déformer, recolorer, détourer ou recomposer le logo.
+
+### Couleurs d'interface du site, hors charte
+`#00B5F7` (bleu) et `#2BC94D` (vert) apparaissent sur le site pour des éléments d'interface. Ce ne sont pas des couleurs de marque : ne pas les utiliser dans les créations.
 
 ### Voix et ton
-- À remplir : 3 adjectifs, et 3 adjectifs que la marque n'est **pas**.
-
-### À faire
-- Une seule couleur signal (`accent`) par plan ; le reste en `paper` / `ink`.
-- Un mouvement dominant par film (`motion.current`), les autres directions ont un sens.
-- Texte dans la zone title-safe (80 %), éléments dans l'action-safe (90 %).
+- À remplir avec la communication. Adoma loge et accompagne des personnes en insertion : ton sobre et respectueux, sans misérabilisme ni promesse marketing ; les personnes accompagnées n'apparaissent qu'avec leur accord écrit.
 
 ### À éviter
-- Dégradé violet→bleu, emoji comme icône, fondu seul en entrée, interpolation linéaire.
-- Chiffres, logos clients ou témoignages inventés.
+- Fonds entièrement rouges sur de longues durées, plusieurs rouges dans un même plan.
+- Couleurs, polices ou logos de la charte perso.
 
 ## Exports
 `tokens.css` (web, HyperFrames), `theme.ts` (Remotion), `brand.json` (ffmpeg-skill `--brand`), `shorts-theme.json` (remotion-shorts-skill `theme`). Générés dans `design-system/brands/entreprise/build/`, copiés dans chaque projet par `scripts/new_project.py`.
