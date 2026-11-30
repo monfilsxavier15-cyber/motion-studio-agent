@@ -8,10 +8,12 @@
       "remotion_allowed": true
     },
     "entreprise": {
-      "label": "Projets d'entreprise",
+      "label": "Projets d'entreprise (Adoma)",
       "default_engine": "hyperframes",
       "remotion_allowed": false,
-      "$why": "Remotion est payant pour une organisation de plus de 3 personnes. Passer remotion_allowed à true seulement si l'entreprise compte 3 personnes ou moins."
+      "$why": "Adoma compte plus de 3 personnes : Remotion y serait payant (licence entreprise). Moteur gratuit : HyperFrames (Apache-2.0). Ne pas réactiver Remotion.",
+      "organization": "Adoma",
+      "team_size": "plus de 3 personnes (confirmé par la personne le 2026-11-30)"
     }
   },
   "language": "fr",
