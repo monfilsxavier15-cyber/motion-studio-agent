@@ -1,0 +1,28 @@
+{
+  "font": "Inter",
+  "font_file": null,
+  "colors": {
+    "primary": "FF5B2E",
+    "text": "F2EFE9",
+    "outline": "0F1013",
+    "background": "0F1013",
+    "accent": "FF5B2E",
+    "upcoming": "8A867E"
+  },
+  "logo": null,
+  "logo_position": "top-right",
+  "logo_scale": 160,
+  "logo_opacity": 0.9,
+  "safe_margin": 54,
+  "styles": {
+    "caption": {
+      "font": "Inter",
+      "size": 19,
+      "position": "bottom",
+      "animate": "pop",
+      "bold": true,
+      "outline": 2,
+      "box": false
+    }
+  }
+}

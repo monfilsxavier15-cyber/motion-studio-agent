@@ -1,0 +1,22 @@
+# Médias lourds : jamais dans git (utiliser un stockage externe ou Git LFS si besoin)
+inbox/*
+!inbox/.gitkeep
+projects/*/assets/footage/
+projects/*/assets/audio/
+projects/*/renders/
+projects/*/video/node_modules/
+projects/*/video/out/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.m4a
+!.claude/skills/**
+
+# Caches
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+.hallmark/
+.claude/settings.local.json

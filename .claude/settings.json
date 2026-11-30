@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/doctor.sh\" --hook", "timeout": 60 }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(ffmpeg *)",
+      "Bash(ffprobe *)",
+      "Bash(python3 .claude/skills/*)",
+      "Bash(python3 scripts/build_tokens.py*)",
+      "Bash(python3 scripts/new_project.py *)",
+      "Bash(python3 scripts/sync_skills.py --check*)",
+      "Bash(bash scripts/doctor.sh*)",
+      "Bash(node .claude/skills/*)",
+      "Bash(npx remotion *)",
+      "Bash(npx hyperframes *)",
+      "Bash(npm run studio*)",
+      "Bash(npm run render*)"
+    ],
+    "deny": [
+      "Write(inbox/**)",
+      "Edit(inbox/**)",
+      "Edit(design-system/DESIGN.md)",
+      "Edit(design-system/build/**)",
+      "Edit(skills.lock.json)"
+    ]
+  }
+}

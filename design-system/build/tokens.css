@@ -1,0 +1,37 @@
+/* Généré par scripts/build_tokens.py depuis design-system/tokens.json — ne pas éditer. */
+:root {
+  --color-paper: #0F1013;
+  --color-paper-2: #17191E;
+  --color-paper-3: #22252C;
+  --color-ink: #F2EFE9;
+  --color-ink-2: #C9C5BD;
+  --color-muted: #8A867E;
+  --color-rule: #2E3139;
+  --color-accent: #FF5B2E;
+  --color-accent-ink: #0F1013;
+  --color-focus: #FFB199;
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --weight-display: 800;
+  --weight-body: 400;
+  --weight-mono: 500;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --space-unit: 8px;
+  --ease-standard: cubic-bezier(0.2, 0.0, 0.0, 1.0);
+  --ease-enter: cubic-bezier(0.16, 1.0, 0.3, 1.0);
+  --ease-exit: cubic-bezier(0.7, 0.0, 0.84, 0.0);
+  --ease-emphasis: cubic-bezier(0.34, 1.56, 0.64, 1.0);
+  --dur-fast: 0.2s;
+  --dur-base: 0.45s;
+  --dur-slow: 0.8s;
+  --dur-exit: 0.3s;
+  --stagger: 0.08s;
+  --safe-action: 0.9;
+  --safe-title: 0.8;
+  --type-video-hero: 7.0cqw;
+  --type-video-title: 4.2cqw;
+  --type-video-body: 1.6cqw;
+  --frame-pad: 5cqw;
+}

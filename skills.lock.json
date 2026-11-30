@@ -1,0 +1,177 @@
+{
+  "sources": {
+    "remotion-official": {
+      "repo": "https://github.com/remotion-dev/skills",
+      "ref": "main",
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "license": "Pas de LICENSE dans le dépôt ; Remotion est sous Remotion License (gratuit ≤ 3 employés, licence entreprise au-delà)",
+      "skills": {
+        "remotion-best-practices": {
+          "hash": "9469ab93fd536c97"
+        },
+        "remotion-create": {
+          "hash": "e008037f72c55d05"
+        },
+        "remotion-markup": {
+          "hash": "6a4dc1237b24cf66"
+        },
+        "remotion-interactivity": {
+          "hash": "45eed5d22f314ba7"
+        },
+        "remotion-captions": {
+          "hash": "1d74c29e75210270"
+        },
+        "remotion-elements": {
+          "hash": "f14e31a584a27d80"
+        },
+        "remotion-maps": {
+          "hash": "8b6978e8e6a30e7d"
+        },
+        "remotion-multimedia": {
+          "hash": "6bd2e004b1277d94"
+        },
+        "remotion-render": {
+          "hash": "82806a9973ef137b"
+        },
+        "remotion-studio": {
+          "hash": "567e3a51181dd259"
+        },
+        "remotion-docs": {
+          "hash": "d6201fcd45bc3fcc"
+        },
+        "remotion-upgrade": {
+          "hash": "d67f16e01a31c38f"
+        },
+        "remotion-license": {
+          "hash": "c1e1532900b1b1a0"
+        }
+      }
+    },
+    "remotion-motion-graphics": {
+      "repo": "https://github.com/haidrrrry/claude-remotion-skill",
+      "ref": "main",
+      "commit": "1dcbe5e3fc6cf970bd10d3cc05f0a8a5d19d0383",
+      "license": "MIT",
+      "skills": {
+        "remotion-motion-graphics": {
+          "hash": "f5bc134abaa87417"
+        }
+      }
+    },
+    "remotion-shorts": {
+      "repo": "https://github.com/social-media-skills/remotion-shorts-skill",
+      "ref": "main",
+      "commit": "6a09634c4f81cd011568543fac5960083714bfee",
+      "license": "MIT",
+      "skills": {
+        "remotion-shorts-skill": {
+          "hash": "6ab87d317d5bc3d5"
+        }
+      }
+    },
+    "hyperframes": {
+      "repo": "https://github.com/heygen-com/hyperframes",
+      "ref": "main",
+      "commit": "ef8726bc39a62f735b013b8f8b935f0ce6261990",
+      "license": "Apache-2.0",
+      "skills": {
+        "hyperframes": {
+          "hash": "73ba2e9d647186eb"
+        },
+        "hyperframes-cli": {
+          "hash": "0915bcf627797de9"
+        },
+        "hyperframes-registry": {
+          "hash": "491789d569a872df"
+        },
+        "media-use": {
+          "hash": "e43463e39bf6a9ef"
+        },
+        "reverse-any-video": {
+          "hash": "089bef387c93fe68"
+        },
+        "style-sampling": {
+          "hash": "9b10ca4f0f2970ae"
+        },
+        "remotion-to-hyperframes": {
+          "hash": "e9f47e70b5134510"
+        },
+        "slideshow": {
+          "hash": "19b5133049c0ecc0"
+        },
+        "figma": {
+          "hash": "5eb059c536c499a2"
+        },
+        "motion-doctrine": {
+          "hash": "350178ba35587140"
+        },
+        "cut-the-curve": {
+          "hash": "ef82c389dabc4c2c"
+        },
+        "seam-craft": {
+          "hash": "f1c65c86c8168faa"
+        },
+        "captions-overlay": {
+          "hash": "24d98edbbea535bd"
+        },
+        "oversized-cursor": {
+          "hash": "112717ff5166e0e2"
+        }
+      }
+    },
+    "ffmpeg-skill": {
+      "repo": "https://github.com/kajisho5/ffmpeg-skill",
+      "ref": "main",
+      "commit": "6337b6e05274b99398f1fc12e6775323bbd527cf",
+      "license": "MIT",
+      "skills": {
+        "ffmpeg-skill": {
+          "hash": "ac626108e9d363a2"
+        }
+      }
+    },
+    "hallmark": {
+      "repo": "https://github.com/Nutlope/hallmark",
+      "ref": "main",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "license": "MIT",
+      "skills": {
+        "hallmark": {
+          "hash": "44e40dbb4552ae84"
+        }
+      }
+    },
+    "karpathy-guidelines": {
+      "repo": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "ref": "main",
+      "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "license": "MIT (déclaré dans le frontmatter, pas de fichier LICENSE)",
+      "skills": {
+        "karpathy-guidelines": {
+          "hash": "da897c8c3bab0524"
+        }
+      }
+    },
+    "anthropic-skills": {
+      "repo": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "license": "Apache-2.0 (LICENSE.txt par skill)",
+      "skills": {
+        "frontend-design": {
+          "hash": "19de668f2da4a0cd"
+        },
+        "canvas-design": {
+          "hash": "1f226733db2459fe"
+        },
+        "theme-factory": {
+          "hash": "ed1f075a33412452"
+        },
+        "algorithmic-art": {
+          "hash": "7b6f47a9b0797c35"
+        }
+      }
+    }
+  },
+  "synced_at": "2026-11-30T20:39:40+00:00"
+}

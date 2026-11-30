@@ -1,0 +1,10 @@
+{
+  "$comment": "Réglages du studio lus par l'agent (voir AGENT.md § Réglages). Modifiables sans toucher au reste.",
+  "default_engine": "remotion",
+  "language": "fr",
+  "default_format": "landscape",
+  "human_gates": ["brief", "storyline", "preview_before_final_render"],
+  "telemetry": "ask",
+  "remotion_license": "individual-or-small-team",
+  "deliver_to": "projects/<slug>/renders/"
+}
