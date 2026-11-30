@@ -9,19 +9,58 @@
       "license": "Pas de LICENSE dans le dépôt ; Remotion est sous Remotion License (gratuit ≤ 3 employés, licence entreprise au-delà)",
       "role": "Moteur vidéo React : création, markup, captions, rendu, Studio",
       "skills": [
-        {"to": "remotion-best-practices", "from": "skills/remotion-best-practices"},
-        {"to": "remotion-create", "from": "skills/remotion-create"},
-        {"to": "remotion-markup", "from": "skills/remotion-markup"},
-        {"to": "remotion-interactivity", "from": "skills/remotion-interactivity"},
-        {"to": "remotion-captions", "from": "skills/remotion-captions"},
-        {"to": "remotion-elements", "from": "skills/remotion-elements"},
-        {"to": "remotion-maps", "from": "skills/remotion-maps"},
-        {"to": "remotion-multimedia", "from": "skills/remotion-multimedia"},
-        {"to": "remotion-render", "from": "skills/remotion-render"},
-        {"to": "remotion-studio", "from": "skills/remotion-studio"},
-        {"to": "remotion-docs", "from": "skills/remotion-docs"},
-        {"to": "remotion-upgrade", "from": "skills/remotion-upgrade"},
-        {"to": "remotion-license", "from": "skills/remotion-license"}
+        {
+          "to": "remotion-best-practices",
+          "from": "skills/remotion-best-practices"
+        },
+        {
+          "to": "remotion-create",
+          "from": "skills/remotion-create"
+        },
+        {
+          "to": "remotion-markup",
+          "from": "skills/remotion-markup"
+        },
+        {
+          "to": "remotion-interactivity",
+          "from": "skills/remotion-interactivity"
+        },
+        {
+          "to": "remotion-captions",
+          "from": "skills/remotion-captions"
+        },
+        {
+          "to": "remotion-elements",
+          "from": "skills/remotion-elements"
+        },
+        {
+          "to": "remotion-maps",
+          "from": "skills/remotion-maps"
+        },
+        {
+          "to": "remotion-multimedia",
+          "from": "skills/remotion-multimedia"
+        },
+        {
+          "to": "remotion-render",
+          "from": "skills/remotion-render"
+        },
+        {
+          "to": "remotion-studio",
+          "from": "skills/remotion-studio"
+        },
+        {
+          "to": "remotion-docs",
+          "from": "skills/remotion-docs"
+        },
+        {
+          "to": "remotion-upgrade",
+          "from": "skills/remotion-upgrade"
+        },
+        {
+          "to": "remotion-license",
+          "from": "skills/remotion-license"
+        }
       ]
     },
     {
@@ -31,7 +70,11 @@
       "license": "MIT",
       "role": "Règles de craft motion design pour Remotion (easing, stagger, 5 couches, boucle de vérification)",
       "skills": [
-        {"to": "remotion-motion-graphics", "from": "remotion-motion-graphics", "license_file": "LICENSE"}
+        {
+          "to": "remotion-motion-graphics",
+          "from": "remotion-motion-graphics",
+          "license_file": "LICENSE"
+        }
       ]
     },
     {
@@ -41,7 +84,14 @@
       "license": "MIT",
       "role": "Shorts verticaux 1080x1920 kinetic-text (TikTok, Reels, Shorts)",
       "skills": [
-        {"to": "remotion-shorts-skill", "from": "skills/remotion-shorts-skill", "exclude": ["examples/*/output/*"], "license_file": "LICENSE"}
+        {
+          "to": "remotion-shorts-skill",
+          "from": "skills/remotion-shorts-skill",
+          "exclude": [
+            "examples/*/output/*"
+          ],
+          "license_file": "LICENSE"
+        }
       ]
     },
     {
@@ -51,20 +101,76 @@
       "license": "Apache-2.0",
       "role": "Moteur vidéo HTML/GSAP : films, explainers, reverse-engineering, registry de 450 blocs, médias, doctrine motion",
       "skills": [
-        {"to": "hyperframes", "from": "skills/hyperframes", "license_file": "LICENSE"},
-        {"to": "hyperframes-cli", "from": "skills/hyperframes-cli", "license_file": "LICENSE"},
-        {"to": "hyperframes-registry", "from": "skills/hyperframes-registry", "license_file": "LICENSE"},
-        {"to": "media-use", "from": "skills/media-use", "license_file": "LICENSE"},
-        {"to": "reverse-any-video", "from": "skills/reverse-any-video", "license_file": "LICENSE"},
-        {"to": "style-sampling", "from": "skills/style-sampling", "license_file": "LICENSE"},
-        {"to": "remotion-to-hyperframes", "from": "skills/remotion-to-hyperframes", "license_file": "LICENSE"},
-        {"to": "slideshow", "from": "skills/slideshow", "license_file": "LICENSE"},
-        {"to": "figma", "from": "skills/figma", "license_file": "LICENSE"},
-        {"to": "motion-doctrine", "from": ".claude/skills/motion-doctrine", "license_file": "LICENSE"},
-        {"to": "cut-the-curve", "from": ".claude/skills/cut-the-curve", "license_file": "LICENSE"},
-        {"to": "seam-craft", "from": ".claude/skills/seam-craft", "license_file": "LICENSE"},
-        {"to": "captions-overlay", "from": ".claude/skills/captions-overlay", "license_file": "LICENSE"},
-        {"to": "oversized-cursor", "from": ".claude/skills/oversized-cursor", "license_file": "LICENSE"}
+        {
+          "to": "hyperframes",
+          "from": "skills/hyperframes",
+          "license_file": "LICENSE"
+        },
+        {
+          "to": "hyperframes-cli",
+          "from": "skills/hyperframes-cli",
+          "license_file": "LICENSE"
+        },
+        {
+          "to": "hyperframes-registry",
+          "from": "skills/hyperframes-registry",
+          "license_file": "LICENSE"
+        },
+        {
+          "to": "media-use",
+          "from": "skills/media-use",
+          "license_file": "LICENSE"
+        },
+        {
+          "to": "reverse-any-video",
+          "from": "skills/reverse-any-video",
+          "license_file": "LICENSE"
+        },
+        {
+          "to": "style-sampling",
+          "from": "skills/style-sampling",
+          "license_file": "LICENSE"
+        },
+        {
+          "to": "remotion-to-hyperframes",
+          "from": "skills/remotion-to-hyperframes",
+          "license_file": "LICENSE"
+        },
+        {
+          "to": "slideshow",
+          "from": "skills/slideshow",
+          "license_file": "LICENSE"
+        },
+        {
+          "to": "figma",
+          "from": "skills/figma",
+          "license_file": "LICENSE"
+        },
+        {
+          "to": "motion-doctrine",
+          "from": ".claude/skills/motion-doctrine",
+          "license_file": "LICENSE"
+        },
+        {
+          "to": "cut-the-curve",
+          "from": ".claude/skills/cut-the-curve",
+          "license_file": "LICENSE"
+        },
+        {
+          "to": "seam-craft",
+          "from": ".claude/skills/seam-craft",
+          "license_file": "LICENSE"
+        },
+        {
+          "to": "captions-overlay",
+          "from": ".claude/skills/captions-overlay",
+          "license_file": "LICENSE"
+        },
+        {
+          "to": "oversized-cursor",
+          "from": ".claude/skills/oversized-cursor",
+          "license_file": "LICENSE"
+        }
       ]
     },
     {
@@ -74,7 +180,20 @@
       "license": "MIT",
       "role": "Montage et post-production : coupe, join, recadrage, sous-titres, loudness, exports plateformes, QA",
       "skills": [
-        {"to": "ffmpeg-skill", "include": ["SKILL.md", "scripts", "references", "docs/contract.md", "LICENSE"], "exclude": ["**/__pycache__/*", "**/*.test.*"]}
+        {
+          "to": "ffmpeg-skill",
+          "include": [
+            "SKILL.md",
+            "scripts",
+            "references",
+            "docs/contract.md",
+            "LICENSE"
+          ],
+          "exclude": [
+            "**/__pycache__/*",
+            "**/*.test.*"
+          ]
+        }
       ]
     },
     {
@@ -84,7 +203,10 @@
       "license": "MIT",
       "role": "Design web : pages et UI qui ont l'air conçues, thèmes, sloplint, DESIGN.md",
       "skills": [
-        {"to": "hallmark", "from": "skills/hallmark"}
+        {
+          "to": "hallmark",
+          "from": "skills/hallmark"
+        }
       ]
     },
     {
@@ -94,7 +216,26 @@
       "license": "MIT (déclaré dans le frontmatter, pas de fichier LICENSE)",
       "role": "Discipline de code : simplicité, changements chirurgicaux, critères vérifiables",
       "skills": [
-        {"to": "karpathy-guidelines", "from": "skills/karpathy-guidelines"}
+        {
+          "to": "karpathy-guidelines",
+          "from": "skills/karpathy-guidelines"
+        }
+      ]
+    },
+    {
+      "id": "humanizer",
+      "repo": "https://github.com/blader/humanizer",
+      "ref": "main",
+      "license": "MIT",
+      "role": "Anti-AI-slop pour le texte : scripts, voix off, accroches, textes à l'écran et de pages",
+      "skills": [
+        {
+          "to": "humanizer",
+          "include": [
+            "SKILL.md",
+            "LICENSE"
+          ]
+        }
       ]
     },
     {
@@ -104,10 +245,22 @@
       "license": "Apache-2.0 (LICENSE.txt par skill)",
       "role": "Ajouts : direction artistique UI, affiches/visuels statiques, thèmes, art génératif",
       "skills": [
-        {"to": "frontend-design", "from": "skills/frontend-design"},
-        {"to": "canvas-design", "from": "skills/canvas-design"},
-        {"to": "theme-factory", "from": "skills/theme-factory"},
-        {"to": "algorithmic-art", "from": "skills/algorithmic-art"}
+        {
+          "to": "frontend-design",
+          "from": "skills/frontend-design"
+        },
+        {
+          "to": "canvas-design",
+          "from": "skills/canvas-design"
+        },
+        {
+          "to": "theme-factory",
+          "from": "skills/theme-factory"
+        },
+        {
+          "to": "algorithmic-art",
+          "from": "skills/algorithmic-art"
+        }
       ]
     }
   ]

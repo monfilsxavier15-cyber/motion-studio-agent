@@ -41,3 +41,4 @@ Chaque skill vendorisé reste sous la licence de son dépôt d'origine.
 | `canvas-design` | https://github.com/anthropics/skills | `e4bb5d960d` | Apache-2.0 (LICENSE.txt par skill) |
 | `theme-factory` | https://github.com/anthropics/skills | `e4bb5d960d` | Apache-2.0 (LICENSE.txt par skill) |
 | `algorithmic-art` | https://github.com/anthropics/skills | `e4bb5d960d` | Apache-2.0 (LICENSE.txt par skill) |
+| `humanizer` | https://github.com/blader/humanizer | `a32f244073` | MIT |

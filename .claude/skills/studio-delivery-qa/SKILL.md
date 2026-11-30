@@ -30,6 +30,7 @@ Regarder les images (sans vision : écrire « pixels non inspectés »). Vérifi
 - **Motion** : raccords en mouvement et dans le même sens, pas de flash blanc à une coupe, pas d'élément qui « flotte » sans raison, sorties propres.
 - **Son** : musique sous la voix (ducking), pas de clic aux coupes, fin non abrupte.
 - **Honnêteté** : chiffres sourcés, sous-titres = paroles réelles.
+- **Anti-slop** : skill `studio-anti-slop`, §§ 1-3, sur les textes à l'écran, la voix off, les images et le son. Un tic de structure ou un cliché visuel = « à corriger ».
 
 ## 3. Web / visuel statique
 

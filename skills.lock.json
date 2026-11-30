@@ -171,7 +171,18 @@
           "hash": "7b6f47a9b0797c35"
         }
       }
+    },
+    "humanizer": {
+      "repo": "https://github.com/blader/humanizer",
+      "ref": "main",
+      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+      "license": "MIT",
+      "skills": {
+        "humanizer": {
+          "hash": "ea56baaa9388507a"
+        }
+      }
     }
   },
-  "synced_at": "2026-11-30T20:39:40+00:00"
+  "synced_at": "2026-11-30T21:03:26+00:00"
 }

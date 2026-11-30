@@ -29,7 +29,7 @@ design-system/            ← SOURCE UNIQUE de la charte
   DESIGN.md, build/*        générés (scripts/build_tokens.py)
   assets/fonts, assets/logos
 .claude/
-  skills/                 ← 36 skills tiers vendorisés + skills maison studio-*
+  skills/                 ← 37 skills tiers vendorisés + skills maison studio-*
   agents/                 ← sous-agents : monteur, motion-designer, designer, controle-qualite
   commands/               ← /brief /video /short /montage /design /charte /livrer /maj-skills
   settings.json           ← hook SessionStart, permissions
@@ -46,9 +46,9 @@ Chaque demande de production suit ces phases. Les étapes listées dans `studio.
 |---|---|---|---|
 | 1 | **Brief** | `python3 scripts/new_project.py <slug> --engine <moteur>` puis remplis `BRIEF.md` en **un seul** message de questions (objectif, plateforme, durée, matière, ton). Ce qu'on peut mesurer (probe d'un rush) ne se demande pas. | `BRIEF.md` validé |
 | 2 | **Direction** | Film > 15 s qui raconte : 3 storylines vraiment différentes, en mots (HyperFrames : `references/story.md`). Page web : le bloc *Picks* de Hallmark. Short : le script scène par scène. | Une direction choisie, notée dans `BRIEF.md` § Décisions |
-| 3 | **Spec** | Chaque adjectif devient un nombre : durées par plan, easings, tailles, couleurs **par token** (jamais de hex en dur hors charte). | `SPEC.md` dans le projet |
+| 3 | **Spec** | Chaque adjectif devient un nombre : durées par plan, easings, tailles, couleurs **par token** (jamais de hex en dur hors charte). Tout texte (script, voix off, textes à l'écran) passe l'**anti-slop** (`studio-anti-slop`) avant validation. | `SPEC.md` dans le projet |
 | 4 | **Fabrication** | Le moteur choisi (§ 5), via ses skills. Kit de marque appliqué (§ 6). | Projet éditable + preview (Studio Remotion / HyperFrames) |
-| 5 | **Contrôle** | Skill `studio-delivery-qa` : contrôle technique + revue visuelle par le sous-agent `controle-qualite` (yeux neufs). | `review/REVIEW.md` |
+| 5 | **Contrôle** | Skill `studio-delivery-qa` : contrôle technique, revue visuelle et passe anti-slop, par le sous-agent `controle-qualite` (yeux neufs). | `review/REVIEW.md` |
 | 6 | **Livraison** | Rendu final, export par plateforme, `check.py --platform`, planche contact. | `renders/` + résumé à la personne |
 
 Une question, une idée floue ou un « et si… » reçoit une réponse ou une proposition, **pas** une modification.
@@ -89,6 +89,7 @@ Plusieurs skills se déclarent « à utiliser pour toute vidéo » : c'est **ce 
 
 ### Transversal
 
+- **Anti-AI-slop, sur tout ce qui sort** : `studio-anti-slop` (point d'entrée). Il route le texte vers `humanizer` et ajoute les tics français, le slop vidéo et le slop visuel. Obligatoire en phase Spec et en Contrôle.
 - Tout code écrit : `karpathy-guidelines` (simple, chirurgical, critères vérifiables).
 - Musique, SFX, voix off, transcription, étalonnage de rushes : `media-use`.
 - Sous-titres : texte jamais inventé. Transcription → `ffmpeg-skill` (`caption.py --transcribe`) ou `remotion-captions` ; doctrine d'incrustation → `captions-overlay`.
@@ -108,6 +109,7 @@ Plusieurs skills se déclarent « à utiliser pour toute vidéo » : c'est **ce 
 **Motion** — pas d'interpolation linéaire ; entrées sur 2-3 propriétés, décalées ; sorties plus rapides que les entrées ; loi du vecteur aux raccords (même axe, même sens, coupe en mouvement) ; un courant dominant par film (`motion.current`) ; tout est fonction du temps de la timeline (pas de `Math.random()` non seedé, pas de `Date.now()`).
 **Cadre** — texte dans le title-safe (80 %), éléments dans l'action-safe (90 %), zones d'interface des réseaux respectées en vertical.
 **Design** — plancher Hallmark (tokens partout, `:focus-visible`, `prefers-reduced-motion`, pas de dégradé violet→bleu, pas d'emoji-icône) ; contraste texte ≥ 7:1 en vidéo.
+**Anti-slop** — aucun texte, plan ou visuel livré sans la passe `studio-anti-slop` ; elle prime sur les règles de style des skills tiers (ex. Ken Burns systématique), pas sur la charte ni sur la personne.
 **Honnêteté** — aucun chiffre, logo client, témoignage ou dialogue inventé. Un rendu non regardé n'est pas livré : on dit « non vérifié » si on n'a pas pu le regarder.
 
 ## 8. Sous-agents
