@@ -54,6 +54,11 @@ BRIEF = """# Brief — {slug}
 def apply_brand(target: Path, engine: str) -> list[str]:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_tokens.py")], check=True, capture_output=True)
     written = []
+    if engine == "hyperframes":  # politique zéro coût : tout appel payant de media-use est refusé par le code
+        lock = target / ".hyperframes" / "credit-limit.json"
+        lock.parent.mkdir(parents=True, exist_ok=True)
+        lock.write_text('{"credits": 0}\n')
+        written.append(".hyperframes/credit-limit.json (0 crédit)")
     for rel, src in KIT[engine]:
         dst = target / rel
         dst.parent.mkdir(parents=True, exist_ok=True)

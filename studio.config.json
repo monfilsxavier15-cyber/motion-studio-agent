@@ -3,8 +3,15 @@
   "default_engine": "remotion",
   "language": "fr",
   "default_format": "landscape",
-  "human_gates": ["brief", "storyline", "preview_before_final_render"],
+  "human_gates": [
+    "brief",
+    "storyline",
+    "preview_before_final_render"
+  ],
   "telemetry": "ask",
-  "remotion_license": "individual-or-small-team",
-  "deliver_to": "projects/<slug>/renders/"
+  "remotion_license": "individuel (gratuit)",
+  "deliver_to": "projects/<slug>/renders/",
+  "usage": "personnel — création pour mes propres projets",
+  "paid_services": "never",
+  "render": "local"
 }

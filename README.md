@@ -54,7 +54,7 @@ inbox/                  rushes et références bruts (lecture seule pour l'agent
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | `karpathy-guidelines` | Discipline de code |
 | [anthropics/skills](https://github.com/anthropics/skills) *(ajout)* | `frontend-design`, `canvas-design`, `theme-factory`, `algorithmic-art` | Direction artistique UI, affiches, thèmes, génératif |
 
-Licences : voir [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). **Remotion** demande une licence entreprise au-delà de 3 personnes.
+Licences : voir [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Usage personnel : Remotion est gratuit. Politique **zéro coût** : tout se fait en local, aucun service payant (voir `AGENT.md` § 9).
 
 ### Une charte, quatre formats
 

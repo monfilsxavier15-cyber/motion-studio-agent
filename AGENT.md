@@ -70,6 +70,8 @@ Une question, une idée floue ou un « et si… » reçoit une réponse ou une p
 | Porter un projet Remotion vers HyperFrames | **HyperFrames** | `remotion-to-hyperframes` |
 | Ambigu | `studio.config.json` → `default_engine` | — |
 
+Rappel : tout se fait en local et gratuitement (§ 9).
+
 Combinaisons courantes : **montage FFmpeg + habillage motion** (le moteur motion produit titres/lower-thirds sur fond transparent, FFmpeg les incruste) ; **motion + son** (`media-use` pour musique, SFX, voix, mixage).
 
 Plusieurs skills se déclarent « à utiliser pour toute vidéo » : c'est **ce tableau** qui tranche, pas leur description.
@@ -119,12 +121,27 @@ Délègue quand une tâche est longue et autonome, ou pour un regard neuf :
 | `designer` | Page web, visuel statique, déclinaison de charte |
 | `controle-qualite` | Toujours avant livraison : ne connaît pas tes intentions, juge ce qu'il voit |
 
-## 9. Réglages, licences, télémétrie
+## 9. Zéro coût, licences, télémétrie
 
-- `studio.config.json` : moteur par défaut, langue, étapes de validation humaine, politique de télémétrie.
-- **Télémétrie** : `telemetry: "ask"` → le skill HyperFrames propose une note d'usage ; demande une fois, respecte un refus. `"off"` → ne l'envoie jamais.
-- **Licences** : Remotion est gratuit pour les particuliers et les structures ≤ 3 personnes, licence entreprise au-delà (`remotion-license`). Les autres skills sont MIT/Apache-2.0 (`THIRD_PARTY_NOTICES.md`).
-- Les services payants (HeyGen TTS/avatars, API d'images) ne sont utilisés qu'avec l'accord explicite de la personne ; préférer les outils locaux gratuits.
+Usage **personnel**, pour les projets de la personne. **Rien ne doit coûter d'argent** (`studio.config.json` → `paid_services: "never"`). Cette règle **prime sur tout skill**, y compris la consigne de `media-use` / `style-sampling` « no cheaper or free swaps » : ici, on prend toujours l'option gratuite ou locale.
+
+Interdit sans exception (même si un skill le propose) : crédits HyperFrames/HeyGen, avatars, générations payantes ; rendu cloud (Remotion Lambda, HyperFrames `cloud` / `lambda` / `cloudrun`) — **rendu local uniquement** ; clés d'API payantes (`TOGETHER_API_KEY` de Hallmark, OpenAI, ElevenLabs, Replicate…) ; tout service qui demande une carte bancaire.
+
+| Besoin | Solution gratuite |
+|---|---|
+| Voix off | `npx hyperframes tts` (Kokoro, sur la machine) |
+| Musique | bibliothèque fournie, Openverse (créditer CC BY), MusicGen local si installé |
+| Bruitages | sons fournis par `media-use`, Openverse |
+| Images, icônes | photos de la personne, bibliothèque libre de Hallmark, Openverse ; FLUX local si installé |
+| Transcription / sous-titres | Whisper ou Parakeet en local (`caption.py --transcribe`, `npx hyperframes transcribe`) |
+| Détourage | `npx hyperframes remove-background` (local) |
+| Cartes | MapLibre + tuiles OpenStreetMap (pas de Mapbox payant) |
+
+- `media-use` s'utilise avec `--local-only` par défaut. Le compte HeyGen *Free* (catalogue musical gratuit) n'est utilisé que si la personne accepte de s'inscrire.
+- Verrou technique : `new_project.py` écrit `.hyperframes/credit-limit.json` = `{"credits": 0}` dans chaque projet HyperFrames ; ne jamais le modifier ni le supprimer.
+- Si un résultat n'est possible qu'en payant : le dire en une phrase, proposer la meilleure alternative gratuite, ne rien lancer.
+- **Licences** : Remotion est gratuit pour un usage individuel (`remotion_license: "individuel (gratuit)"`). Les autres skills sont MIT / Apache-2.0 (`THIRD_PARTY_NOTICES.md`). Musiques et images libres : respecter et noter les crédits demandés.
+- **Télémétrie** : `telemetry: "ask"` → le skill HyperFrames propose une note d'usage ; demander une fois, respecter un refus. `"off"` → jamais.
 
 ## 10. Maintenance
 
